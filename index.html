@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01.08.2041</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(3,150px);
+    gap:50px;
+    text-align:center;
+}
+
+.box .number{
+    font-size:70px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.box .label{
+    margin-top:12px;
+    font-size:13px;
+    color:#777;
+    letter-spacing:4px;
+}
+
+@media(max-width:700px){
+    .countdown{
+        grid-template-columns:repeat(2,140px);
+        gap:35px;
+    }
+
+    .box .number{
+        font-size:52px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="countdown">
+    <div class="box">
+        <div class="number" id="years">0</div>
+        <div class="label">ANI</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="months">0</div>
+        <div class="label">LUNI</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="days">0</div>
+        <div class="label">ZILE</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="hours">0</div>
+        <div class="label">ORE</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="minutes">0</div>
+        <div class="label">MINUTE</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="seconds">0</div>
+        <div class="label">SECUNDE</div>
+    </div>
+</div>
+
+<script>
+const target = new Date("2041-08-01T00:00:00");
+
+function updateCountdown(){
+
+    const now = new Date();
+
+    let years = target.getFullYear() - now.getFullYear();
+    let months = target.getMonth() - now.getMonth();
+    let days = target.getDate() - now.getDate();
+    let hours = target.getHours() - now.getHours();
+    let minutes = target.getMinutes() - now.getMinutes();
+    let seconds = target.getSeconds() - now.getSeconds();
+
+    if(seconds < 0){
+        seconds += 60;
+        minutes--;
+    }
+
+    if(minutes < 0){
+        minutes += 60;
+        hours--;
+    }
+
+    if(hours < 0){
+        hours += 24;
+        days--;
+    }
+
+    if(days < 0){
+        months--;
+        const lastMonth = new Date(now.getFullYear(), now.getMonth()+1, 0);
+        days += lastMonth.getDate();
+    }
+
+    if(months < 0){
+        months += 12;
+        years--;
+    }
+
+    document.getElementById("years").textContent = years;
+    document.getElementById("months").textContent = months;
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = String(hours).padStart(2,'0');
+    document.getElementById("minutes").textContent = String(minutes).padStart(2,'0');
+    document.getElementById("seconds").textContent = String(seconds).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
